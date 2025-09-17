@@ -9,8 +9,11 @@ Odd numbers from the said list:
 '''
 
 
-
-
+orig_list = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+even_nums = list(filter(lambda x: (x%2==0), orig_list))
+print(even_nums)
+odd_nums = list(filter(lambda x: (x%2==1), orig_list))
+print(odd_nums)
 
 ''' 2)
 find which days of the week have exactly 6 characters.
@@ -18,11 +21,8 @@ find which days of the week have exactly 6 characters.
 
 weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
-
-
-
-
-
+sixchars = list(filter(lambda x: len(x)==6, weekdays))
+print(sixchars)
 
 
 
@@ -39,8 +39,11 @@ After removing the specified words from the said list:
 
 '''
 
+orig_list = ['orange', 'red', 'green', 'blue', 'white', 'black']
+remove_list = ['orange', 'black']
 
-
+result = list(filter(lambda word: word not in remove_list, orig_list))
+print(result)
 
 
 
@@ -59,8 +62,11 @@ Remove all elements from 'list1' present in 'list2:
  '''
 
 
+list1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+list2 = [2, 4, 6, 8]
 
-
+result = list(filter(lambda num: num not in list2, list1))
+print(result)
 
 
 
@@ -80,6 +86,14 @@ Elements of the said list that contain specific substring:
 
 '''
 
+colors_list = ['red', 'black', 'white', 'green', 'orange']
+sting = 'ack'
+
+result = list(filter(lambda color: sting in color, colors_list))
+print(result)
+
+
+
 
 
 ''' 6)
@@ -92,9 +106,12 @@ original_scores = [('English', 88), ('Science', 90), ('Maths', 97), ('Social sci
 # [('Social sciences', 82), ('English', 88), ('Science', 90), ('Maths', 97)]
 '''
 
+original_scores = [('English', 88), ('Science', 90), ('Maths', 97), ('Social sciences', 82)]
+original_scores.sort()
+print(original_scores)
 
-
-
+original_scores.sort(key=lambda x: x[1])
+print(original_scores)
 
 
 ''' 7)
@@ -107,3 +124,14 @@ str1 = "HELLO"
 str2 = "hello"
 str3= "Hello8world"
 
+
+result = lambda somestring: any(
+    [x.isupper() for x in somestring]
+    and [x.islower() for x in somestring]
+    and [x.isdigit() for x in somestring]
+    and [len(somestring) >7]
+)
+if result(str3):
+    print("Pass")
+else:
+    print("Fail")
